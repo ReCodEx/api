@@ -35,6 +35,7 @@ class RouterFactory
 
         $prefix = "v1";
         $router->add(new Route($prefix, "Default:default"));
+        $router->add(new Route("$prefix/frontend-error", "Default:logFrontendError"));
 
         $router->add(self::createSecurityRoutes("$prefix/security"));
         $router->add(self::createAuthRoutes("$prefix/login"));
