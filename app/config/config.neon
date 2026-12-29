@@ -92,11 +92,6 @@ parameters:
   
   externalAuthenticators: []
 
-  sis:
-    apiBase: https://sis.university.tld/is/
-    faculty: FACULTY
-    secret: SECRET_TOKEN
-
   emails:  # common configuration for sending email (addresses and template variables)
     apiUrl: %api.address%  # base URL of API server including port (for referencing pictures in messages)
     footerUrl: %webapp.address%  # link in the message footer
@@ -251,7 +246,6 @@ acl:
     uploadedFile: App\Security\ACL\IUploadedFilePermissions
     uploadedPartialFile: App\Security\ACL\IUploadedPartialFilePermissions
     pipeline: App\Security\ACL\IPipelinePermissions
-    sis: App\Security\ACL\ISisPermissions
     email: App\Security\ACL\IEmailPermissions
     shadowAssignment: App\Security\ACL\IShadowAssignmentPermissions
     notification: App\Security\ACL\INotificationPermissions
@@ -272,10 +266,6 @@ acl:
     uploadedFile: App\Security\Policies\UploadedFilePermissionPolicy
     uploadedPartialFile: App\Security\Policies\UploadedPartialFilePermissionPolicy
     pipeline: App\Security\Policies\PipelinePermissionPolicy
-    sis: App\Security\Policies\SisPermissionPolicy
-    course: App\Security\Policies\SisCoursePermissionPolicy
-    groupContext: App\Security\Policies\SisGroupContextPermissionPolicy
-    sisBoundGroup: App\Security\Policies\SisBoundGroupPermissionPolicy
     shadowAssignment: App\Security\Policies\ShadowAssignmentPermissionPolicy
     notification: App\Security\Policies\NotificationPermissionPolicy
     asyncJob: App\Security\Policies\AsyncJobPermissionPolicy
@@ -391,7 +381,6 @@ services:
   - App\Helpers\ExerciseConfig\Helper
   - App\Helpers\ExerciseConfig\PipelinesCache
   - App\Helpers\Extensions(%extensions%)
-  - App\Helpers\SisHelper(%sis.apiBase%, %sis.faculty%, %sis.secret%)
   - App\Helpers\UserActions
   - App\Helpers\ExerciseConfig\ExerciseConfigChecker
   - App\Helpers\AnonymizationHelper(@App\Model\Repository\Users, @App\Model\Repository\Logins, @App\Model\Repository\ExternalLogins, %anonymization%)
@@ -462,8 +451,6 @@ services:
   - App\Model\Repository\UserCalendars
   - App\Model\Repository\Pipelines
   - App\Model\Repository\SecurityEvents
-  - App\Model\Repository\SisGroupBindings
-  - App\Model\Repository\SisValidTerms
   - App\Model\Repository\ShadowAssignments
   - App\Model\Repository\ShadowAssignmentPointsRepository
 

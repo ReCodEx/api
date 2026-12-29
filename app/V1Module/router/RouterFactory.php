@@ -59,7 +59,6 @@ class RouterFactory
         $router->add(self::createRuntimeEnvironmentsRoutes("$prefix/runtime-environments"));
         $router->add(self::createHardwareGroupsRoutes("$prefix/hardware-groups"));
         $router->add(self::createPipelinesRoutes("$prefix/pipelines"));
-        $router->add(self::createSisRouter("$prefix/extensions/sis"));
         $router->add(self::createEmailsRoutes("$prefix/emails"));
         $router->add(self::createShadowAssignmentsRoutes("$prefix/shadow-assignments"));
         $router->add(self::createNotificationsRoutes("$prefix/notifications"));
@@ -626,26 +625,6 @@ class RouterFactory
             $router->add(new PostRoute("$prefix/<id>/supplementary-files", "Pipelines:uploadExerciseFiles"));
             $router->add(new DeleteRoute("$prefix/<id>/supplementary-files/<fileId>", "Pipelines:deleteExerciseFile"));
         }
-        return $router;
-    }
-
-    private static function createSisRouter(string $prefix): RouteList
-    {
-        $router = new RouteList();
-        $router->add(new GetRoute("$prefix/status/", "Sis:status"));
-        $router->add(new GetRoute("$prefix/terms/", "Sis:getTerms"));
-        $router->add(new PostRoute("$prefix/terms/", "Sis:registerTerm"));
-        $router->add(new PostRoute("$prefix/terms/<id>", "Sis:editTerm"));
-        $router->add(new DeleteRoute("$prefix/terms/<id>", "Sis:deleteTerm"));
-        $router->add(new GetRoute(
-            "$prefix/users/<userId>/subscribed-groups/<year>/<term>/as-student",
-            "Sis:subscribedCourses"
-        ));
-        $router->add(new GetRoute("$prefix/users/<userId>/supervised-courses/<year>/<term>", "Sis:supervisedCourses"));
-        $router->add(new GetRoute("$prefix/remote-courses/<courseId>/possible-parents", "Sis:possibleParents"));
-        $router->add(new PostRoute("$prefix/remote-courses/<courseId>/create", "Sis:createGroup"));
-        $router->add(new PostRoute("$prefix/remote-courses/<courseId>/bind", "Sis:bindGroup"));
-        $router->add(new DeleteRoute("$prefix/remote-courses/<courseId>/bindings/<groupId>", "Sis:unbindGroup"));
         return $router;
     }
 
